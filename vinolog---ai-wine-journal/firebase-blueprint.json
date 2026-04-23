@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Public and private user profile information.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    },
+    "Wine": {
+      "title": "Wine Library",
+      "description": "Global database of unique wines discovered by users.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "grapes": { "type": "string", "description": "Comma separated varieties" },
+        "origin": { "type": "string" },
+        "region": { "type": "string" },
+        "year": { "type": "string" },
+        "description": { "type": "string" },
+        "stickerUrl": { "type": "string" },
+        "category": { "type": "string", "enum": ["red", "white", "sparkling", "rose", "dessert"] }
+      },
+      "required": ["name"]
+    },
+    "WineLog": {
+      "title": "Wine Consumption Log",
+      "description": "User specific logs of wines they have drank.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "wineId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "photoUrl": { "type": "string" },
+        "stickerUrl": { "type": "string" },
+        "notes": { "type": "string" },
+        "repeatCount": { "type": "string", "format": "integer" }
+      },
+      "required": ["userId", "wineId", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data."
+    },
+    "/wines/{wineId}": {
+      "schema": "Wine",
+      "description": "Unique wine entries."
+    },
+    "/users/{userId}/logs/{logId}": {
+      "schema": "WineLog",
+      "description": "Individual drinking logs for a user."
+    }
+  }
+}

@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-primary: #722F37;
+  --color-primary-dark: #5A252C;
+  --color-primary-light: #9B4D56;
+  --color-surface: #F9F6F2;
+  --color-surface-accent: #FDFBF7;
+  --color-border-warm: #E8E2D9;
+  --color-text-main: #3C3633;
+  --color-text-heading: #2D2926;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-text-main font-sans antialiased selection:bg-primary/20 leading-relaxed tracking-wide;
+    font-size: 15px;
+  }
+}
+
+@layer components {
+  .paper-card {
+    @apply bg-surface-accent border border-border-warm shadow-sm rounded-3xl;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  
+  .sticker-effect {
+    @apply bg-white border border-border-warm shadow-md rounded-2xl p-2;
+    transform: rotate(var(--tw-rotate, 0deg));
+    transition: transform 0.2s ease-in-out;
+  }
+  
+  .sticker-effect:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-white font-serif font-bold py-3 px-6 rounded-2xl shadow-lg shadow-primary/20 hover:bg-primary-dark transition-all active:scale-95;
+  }
+
+  .glass-panel {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    border: 1px solid #E8E2D9;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(-1deg); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}

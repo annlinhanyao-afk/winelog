@@ -1,0 +1,6 @@
+{
+  "name": "VinoLog - AI Wine Journal",
+  "description": "A refined wine tracking app with AI label recognition and sticker collection.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}
